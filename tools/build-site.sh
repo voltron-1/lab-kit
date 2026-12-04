@@ -58,13 +58,15 @@ fi
 # committed page reuses the committed pcap renderings, so a different tshark
 # release never reads as a stale page.
 COMMITTED_RENDER=""
-if [[ "$MODE" == check && -f "$DEFAULT_OUT" ]]; then
+if [[ -f "$DEFAULT_OUT" && ( "$MODE" == check || "$HAVE_TSHARK" -eq 0 ) ]]; then
   committed_bundle="$TMP/committed.json"
   awk '/<script id="lab-data" type="application\/json">/{f=1; next} f && /<\/script>/{exit} f{print}' \
     "$DEFAULT_OUT" > "$committed_bundle"
   if jq -e . "$committed_bundle" >/dev/null 2>&1; then
     committed_ver="$(jq -r '.build.tshark // "none"' "$committed_bundle")"
-    if [[ "$HAVE_TSHARK" -eq 0 || "$committed_ver" != "$TSHARK_VER" ]]; then
+    # Without tshark any mode reuses the committed renderings (never downgrade them to hex dumps);
+    # with a different tshark only --check does, so a rebuild can refresh them.
+    if [[ "$HAVE_TSHARK" -eq 0 || ( "$MODE" == check && "$committed_ver" != "$TSHARK_VER" ) ]]; then
       COMMITTED_RENDER="$committed_bundle"
       TSHARK_VER="$committed_ver"
     fi
@@ -90,7 +92,7 @@ magic_label() {
 render_pcap() {
   local id="$1" name="$2" f="$3"
   if [[ -n "$COMMITTED_RENDER" ]]; then
-    jq -r --arg id "$id" --arg n "$name" \
+    jq -j --arg id "$id" --arg n "$name" \
       '.labs[] | select(.id == $id) | .files[] | select(.name == $n) | .rendered // ""' \
       "$COMMITTED_RENDER"
     return 0

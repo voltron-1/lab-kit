@@ -165,6 +165,11 @@ for (const hash of ['#/', '#/lab/L4.1', '#/lab/L2.4']) {
   const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok(over <= 0, `no horizontal overflow at 375px on ${hash}`);
 }
+await page.emulateMedia({ colorScheme: 'light' });
+await page.goto(url + '#/lab/L4.1');
+await page.evaluate(() => { try { localStorage.removeItem('labkit.soc.theme'); } catch (e) { /* ignore */ } });
+await page.reload();
+ok((await page.evaluate(() => getComputedStyle(document.body).backgroundColor)) === 'rgb(20, 23, 27)', 'dark is the default even when the OS prefers light');
 await page.emulateMedia({ colorScheme: 'dark' });
 await page.goto(url + '#/lab/L4.1');
 const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
@@ -174,7 +179,7 @@ if (process.env.SITE_SHOT_DIR) {
 }
 await page.click('#btn-theme');
 const bg2 = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-ok(bg2 !== bg, 'theme toggle flips the theme');
+ok(bg2 === 'rgb(247, 247, 244)', 'theme toggle switches to the light theme');
 
 ok(errors.length === 0, 'zero console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
 await browser.close();

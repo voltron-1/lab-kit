@@ -6,44 +6,7 @@
 <title>SOC Analyst Lab</title>
 <style>
 :root {
-  --bg: #f7f7f4;
-  --fg: #1d2127;
-  --muted: #5d6673;
-  --card: #ffffff;
-  --border: #d9dbd4;
-  --accent: #0b5cad;
-  --accent-fg: #ffffff;
-  --ok: #17703a;
-  --ok-bg: #e4f4ea;
-  --bad: #b3261e;
-  --bad-bg: #fbe9e7;
-  --warn: #8a5a00;
-  --warn-bg: #fff4d6;
-  --code-bg: #eef0ec;
-  --focus: #0b5cad;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14171b;
-    --fg: #e4e7ea;
-    --muted: #9aa4b0;
-    --card: #1c2025;
-    --border: #353b43;
-    --accent: #6cb0f5;
-    --accent-fg: #0c1218;
-    --ok: #6fd392;
-    --ok-bg: #16301f;
-    --bad: #ff8a80;
-    --bad-bg: #3a1c1a;
-    --warn: #f0c36a;
-    --warn-bg: #352a10;
-    --code-bg: #262b31;
-    --focus: #6cb0f5;
-  }
-}
-:root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #14171b;
   --fg: #e4e7ea;
   --muted: #9aa4b0;
@@ -59,6 +22,26 @@
   --warn-bg: #352a10;
   --code-bg: #262b31;
   --focus: #6cb0f5;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f7f4;
+  --fg: #1d2127;
+  --muted: #5d6673;
+  --card: #ffffff;
+  --border: #d9dbd4;
+  --accent: #0b5cad;
+  --accent-fg: #ffffff;
+  --ok: #17703a;
+  --ok-bg: #e4f4ea;
+  --bad: #b3261e;
+  --bad-bg: #fbe9e7;
+  --warn: #8a5a00;
+  --warn-bg: #fff4d6;
+  --code-bg: #eef0ec;
+  --focus: #0b5cad;
 }
 
 * { box-sizing: border-box; }
@@ -265,6 +248,7 @@ textarea.term-in { flex: 1 1 auto; min-width: 0; width: auto; background: transp
 .md li.fold summary { cursor: pointer; font-size: 0.9rem; }
 
 .code pre { padding-right: 116px; }
+.code pre { padding-top: 30px; padding-right: 12px; }
 </style>
 </head>
 <body>
@@ -7243,8 +7227,7 @@ textarea.term-in { flex: 1 1 auto; min-width: 0; width: auto; background: transp
     var saved = lsGet(THEME_KEY);
     if (saved === 'light' || saved === 'dark') { setTheme(saved); }
     document.getElementById('btn-theme').addEventListener('click', function () {
-      var eff = document.documentElement.getAttribute('data-theme') ||
-        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var eff = document.documentElement.getAttribute('data-theme') || 'dark';
       var next = eff === 'dark' ? 'light' : 'dark';
       lsSet(THEME_KEY, next);
       setTheme(next);

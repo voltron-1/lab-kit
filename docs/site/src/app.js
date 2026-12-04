@@ -1205,8 +1205,7 @@
     var saved = lsGet(THEME_KEY);
     if (saved === 'light' || saved === 'dark') { setTheme(saved); }
     document.getElementById('btn-theme').addEventListener('click', function () {
-      var eff = document.documentElement.getAttribute('data-theme') ||
-        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var eff = document.documentElement.getAttribute('data-theme') || 'dark';
       var next = eff === 'dark' ? 'light' : 'dark';
       lsSet(THEME_KEY, next);
       setTheme(next);
